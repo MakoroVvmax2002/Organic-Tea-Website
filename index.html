@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CeyAura - Pure Ceylon Tea Experience</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" data-en="🍃 Free EU Shipping on orders over €50 | Express Delivery from Sri Lanka" data-de="🍃 Kostenloser EU-Versand ab 50 € | Expresslieferung aus Sri Lanka">
+    🍃 Free EU Shipping on orders over €50 | Express Delivery from Sri Lanka
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="logo">
+      <button class="mobile-nav-toggle" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <span class="logo-leaf"><i class="fa-solid fa-leaf"></i></span>
+      <span class="logo-text">CEYAURA</span>
+    </div>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" class="nav-item" onclick="closeMobileMenu()" data-en="Home" data-de="Startseite">Home</a>
+      <a href="#about" class="nav-item" onclick="closeMobileMenu()" data-en="About" data-de="Über uns">About</a>
+      <a href="#promotions" class="nav-item" onclick="closeMobileMenu()" data-en="Experience & Offers" data-de="Erlebnisse & Angebote">Experience & Offers</a>
+      <a href="#store" class="nav-item" onclick="closeMobileMenu()" data-en="Store" data-de="Shop">Store</a>
+      <a href="#contact" class="nav-item" onclick="closeMobileMenu()" data-en="Contact" data-de="Kontakt">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- Wishlist Counter -->
+      <div class="icon-badge" id="wishlist-btn" title="Wishlist">
+        <i class="fa-regular fa-heart"></i>
+        <span class="badge" id="wishlist-count">0</span>
+      </div>
+
+      <!-- Cart Counter Button -->
+      <div class="icon-badge" id="cart-btn" onclick="toggleCartDrawer()" title="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge" id="cart-count">0</span>
+      </div>
+
+      <!-- Language Switcher Toggle -->
+      <div class="lang-switch">
+        <button id="lang-en" class="lang-btn active">ENG</button>
+        <span class="divider">|</span>
+        <button id="lang-de" class="lang-btn">GER</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="tagline" data-en="FROM SRI LANKAN HILLS TO GERMAN HEARTS." data-de="Von den Hügeln Sri Lankas in deutsche Herzen.">FROM SRI LANKAN HILLS TO GERMAN HEARTS.</span>
+      <h1 data-en="CEYAURA" data-de="CEYAURA">CEYAURA</h1>
+      <p data-en="Pure Ceylon... Pure Excellence..." data-de="Reiner Ceylon ... Reine Exzellenz ...">Pure Ceylon... Pure Excellence...</p>
+      <div class="hero-buttons">
+        <a href="#store" class="btn primary-btn" data-en="Shop Collection" data-de="Kollektion shoppen">Shop Collection</a>
+        <a href="#promotions" class="btn secondary-btn" data-en="Explore Hub" data-de="Erlebnisse entdecken">Explore Hub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section bg-light" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-badge" data-en="HERITAGE & QUALITY" data-de="TRADITION & QUALITÄT">HERITAGE & QUALITY</span>
+          <h2 data-en="Crafted with Passion Since 1888" data-de="Mit Leidenschaft hergestellt seit 1888">Crafted with Passion Since 1888</h2>
+          <p data-en="Our teas are single origin, sustainably harvested and directly exported from Sri Lanka. We guarantee fresh, ethical tea that honors traditional handpicking techniques." data-de="Unsere Tees sind sortenrein, nachhaltig geerntet und direkt aus Sri Lanka exportiert. Wir garantieren frischen, ethischen Tee nach traditioneller Handpflückung.">Our teas are single origin, sustainably harvested and directly exported from Sri Lanka. We guarantee fresh, ethical tea that honors traditional handpicking techniques.</p>
+          <div class="highlights">
+            <div class="hl-item">
+              <i class="fa-solid fa-seedling"></i>
+              <div>
+                <strong data-en="100% Single Origin" data-de="100% Sortenrein">100% Single Origin</strong>
+                <p data-en="Unblended pure tea leaves." data-de="Ungemischte reine Teeblätter.">Unblended pure tea leaves.</p>
+              </div>
+            </div>
+            <div class="hl-item">
+              <i class="fa-solid fa-handshake"></i>
+              <div>
+                <strong data-en="Fair Trade Certified" data-de="Fair-Trade Zertifiziert">Fair Trade Certified</strong>
+                <p data-en="Supporting local tea garden communities." data-de="Unterstützung lokaler Teegarten-Gemeinschaften.">Supporting local tea garden communities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <i class="fa-solid fa-mountain-sun"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Experience & Savings Section -->
+  <section class="promo-section-expanded bg-light" id="promotions">
+    <div class="container container-large">
+      <div class="text-center">
+        <span class="section-badge" data-en="INTERACTIVE EXPERIENCE & SAVINGS" data-de="INTERAKTIVE ERLEBNISSE & ANGEBOTE">INTERACTIVE EXPERIENCE & SAVINGS</span>
+        <h2 class="section-title" data-en="Games, Workshops, Events & Offers" data-de="Spiele, Workshops, Events & Angebote">Games, Workshops, Events & Angebote</h2>
+        <p class="section-subtitle" data-en="Play interactive challenges, book expert masterclasses, join live tea events and unlock exclusive discounts." data-de="Spielen Sie interaktive Challenges, buchen Sie Experten-Masterclasses und sichern Sie sich exklusive Rabatte.">Play interactive challenges, book expert masterclasses, join live tea events and unlock exclusive discounts.</p>
+      </div>
+
+      <!-- 🎮 1. GAMES SECTION -->
+      <div class="experience-block">
+        <div class="events-header">
+          <h3 data-en="🎮 Interactive Tea Games" data-de="🎮 Interaktive Tee-Spiele">🎮 Interactive Tea Games</h3>
+          <p data-en="Play quick interactive games to earn instant voucher codes and free rewards." data-de="Spielen Sie kurze interaktive Spiele, um sofortige Gutscheincodes und Gratis-Prämien zu erhalten.">Play quick interactive games to earn instant voucher codes and free rewards.</p>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow arrow-left" onclick="moveCarousel('games-slider', -1)" aria-label="Previous Game">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          
+          <div class="events-grid carousel-slider" id="games-slider">
+            <div class="event-card">
+              <div class="card-img-holder bg-quiz">
+                <span class="event-type online"><i class="fa-solid fa-trophy"></i> <span data-en="PLAY & WIN" data-de="SPIELEN & GEWINNEN">PLAY & WIN</span></span>
+              </div>
+              <div class="event-info">
+                <h4 data-en="Ceylon Tea Origin Quiz" data-de="Ceylon Tee Herkunfts-Quiz">Ceylon Tea Origin Quiz</h4>
+                <p data-en="Test your knowledge on Sri Lanka's tea regions and win an instant 15% discount coupon!" data-de="Testen Sie Ihr Wissen über Sri Lankas Teeregionen und gewinnen Sie einen 15% Rabattgutschein!">Test your knowledge on Sri Lanka's tea regions and win an instant 15% discount coupon!</p>
+                <button onclick="startTeaQuiz()" class="btn primary-btn" data-en="Start Quiz" data-de="Quiz Starten">Start Quiz</button>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="card-img-holder bg-spin">
+                <span class="event-type online"><i class="fa-solid fa-dharmachakra"></i> <span data-en="DAILY SPIN" data-de="TÄGLICHES DREHEN">DAILY SPIN</span></span>
+              </div>
+              <div class="event-info">
+                <h4 data-en="Spin the Rewards Wheel" data-de="Glücksrad Drehen">Spin the Rewards Wheel</h4>
+                <p data-en="Spin once daily for a chance to win free sample sets, free shipping, or voucher codes." data-de="Drehen Sie einmal täglich am Glücksrad und gewinnen Sie Gratis-Proben oder Versandgutscheine.">Spin once daily for a chance to win free sample sets, free shipping, or voucher codes.</p>
+                <button onclick="spinRewardsWheel()" class="btn primary-btn" data-en="Spin Wheel" data-de="Jetzt Drehen">Spin Wheel</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-arrow arrow-right" onclick="moveCarousel('games-slider', 1)" aria-label="Next Game">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 🛠️ 2. WORKSHOPS SECTION -->
+      <div class="experience-block">
+        <div class="events-header">
+          <h3 data-en="🛠️ Masterclasses & Workshops" data-de="🛠️ Masterclasses & Workshops">🛠️ Masterclasses & Workshops</h3>
+          <p data-en="Master the craft of brewing, blending and tea pairing with certified tea sommeliers." data-de="Lernen Sie die Kunst des Aufbrühens, Mischens und Tee-Pairings von echten Experten.">Master the craft of brewing, blending and tea pairing with certified tea sommeliers.</p>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow arrow-left" onclick="moveCarousel('workshops-slider', -1)" aria-label="Previous Workshop">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div class="events-grid carousel-slider" id="workshops-slider">
+            <div class="event-card">
+              <div class="card-img-holder bg-coldbrew">
+                <span class="event-type online"><i class="fa-solid fa-chalkboard-user"></i> <span data-en="ONLINE WORKSHOP" data-de="ONLINE WORKSHOP">ONLINE WORKSHOP</span></span>
+              </div>
+              <div class="event-info">
+                <h4 data-en="Art of Cold-Brewing Ceylon Teas" data-de="Die Kunst des Ceylon Cold-Brewing">Art of Cold-Brewing Ceylon Teas</h4>
+                <p data-en="Learn step-by-step techniques to extract delicate floral notes without bitter astringency." data-de="Schritt-für-Schritt-Anleitung zur Extrahierung blumiger Noten ohne Bitterkeit.">Learn step-by-step techniques to extract delicate floral notes without bitter astringency.</p>
+                <div class="event-details">
+                  <span><i class="fa-regular fa-clock"></i> 17:00 CET</span>
+                  <span><i class="fa-solid fa-tag"></i> <span data-en="Free Registration" data-de="Kostenfrei">Free Registration</span></span>
+                </div>
+                <button onclick="openEventRegisterModal('Art of Cold-Brewing Workshop', 'Sep 12 - 17:00 CET', 'Online (Zoom)')" class="btn secondary-dark-btn" data-en="Reserve Spot" data-de="Platz Reservieren">Reserve Spot</button>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="card-img-holder bg-chai">
+                <span class="event-type offline"><i class="fa-solid fa-mug-hot"></i> <span data-en="IN-PERSON LAB" data-de="VOR-ORT WORKSHOP">IN-PERSON LAB</span></span>
+              </div>
+              <div class="event-info">
+                <h4 data-en="Custom Spice Chai Blending" data-de="Eigene Chai-Mischung Kreieren">Custom Spice Chai Blending</h4>
+                <p data-en="Craft your own signature Ceylon spice blend using whole spices directly imported from Sri Lanka." data-de="Kreieren Sie Ihre eigene Ceylon-Gewürzmischung mit frischen Gewürzen aus Sri Lanka.">Craft your own signature Ceylon spice blend using whole spices directly imported from Sri Lanka.</p>
+                <div class="event-details">
+                  <span><i class="fa-regular fa-clock"></i> 15:00 CET</span>
+                  <span><i class="fa-solid fa-map-pin"></i> Munich Studio</span>
+                </div>
+                <button onclick="openEventRegisterModal('Custom Spice Chai Blending', 'Sep 28 - 15:00 CET', 'Munich Studio')" class="btn secondary-dark-btn" data-en="Reserve Spot" data-de="Platz Reservieren">Reserve Spot</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-arrow arrow-right" onclick="moveCarousel('workshops-slider', 1)" aria-label="Next Workshop">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 🎉 3. UPCOMING EVENTS SECTION -->
+      <div class="experience-block">
+        <div class="events-header">
+          <h3 data-en="🎉 Live Events & Tastings" data-de="🎉 Live-Events & Verkostungen">🎉 Live Events & Tastings</h3>
+          <p data-en="Participate in live tea cupping sessions and meetups across Europe." data-de="Nehmen Sie an Live-Verkostungen und Treffen in Europa teil.">Participate in live tea cupping sessions and meetups across Europe.</p>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow arrow-left" onclick="moveCarousel('events-slider', -1)" aria-label="Previous Event">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div class="events-grid carousel-slider" id="events-slider">
+            <div class="event-card">
+              <div class="card-img-holder bg-cupping">
+                <span class="event-type online"><i class="fa-solid fa-video"></i> <span data-en="LIVE WEBINAR" data-de="LIVE WEBINAR">LIVE WEBINAR</span></span>
+              </div>
+              <div class="event-info">
+                <h4 data-en="Ceylon Tea Cupping & Terroir Exploration" data-de="Ceylon Tee Verkostung & Terroir-Kunde">Ceylon Tea Cupping & Terroir Exploration</h4>
+                <p data-en="Learn how elevation affects flavor profiles across Sri Lanka's 7 tea regions. Sample kit included!" data-de="Lernen Sie, wie die Höhenlage den Geschmack beeinflusst. Probier-Set inklusive!">Learn how elevation affects flavor profiles across Sri Lanka's 7 tea regions. Sample kit included!</p>
+                <div class="event-details">
+                  <span><i class="fa-regular fa-clock"></i> 18:00 CET</span>
+                  <span><i class="fa-solid fa-tag"></i> <span data-en="€15 (Includes Kit)" data-de="15 € (Inkl. Set)">€15 (Includes Kit)</span></span>
+                </div>
+                <button onclick="openEventRegisterModal('Ceylon Tea Cupping & Terroir Exploration', 'Oct 18 - 18:00 CET', 'Online (Zoom)')" class="btn secondary-dark-btn" data-en="Register Now" data-de="Jetzt Anmelden">Register Now</button>
+              </div>
+            </div>
+
+            <div class="event-card">
+              <div class="card-img-holder bg-berlin">
+                <span class="event-type offline"><i class="fa-solid fa-location-dot"></i> <span data-en="MEETUP" data-de="TREFFEN">MEETUP</span></span>
+              </div>
+              <div class="event-info">
+                <h4 data-en="Berlin Tea Pairing Evening" data-de="Berliner Tee-Pairing Abend">Berlin Tea Pairing Evening</h4>
+                <p data-en="Join our Tea Sommelier in Berlin for an exclusive evening pairing high-country teas with pastries." data-de="Treffen Sie unseren Tee-Sommelier in Berlin zu einem Abend mit edlen Hochlandtees und Gebäck.">Join our Tea Sommelier in Berlin for an exclusive evening pairing high-country teas with pastries.</p>
+                <div class="event-details">
+                  <span><i class="fa-regular fa-clock"></i> 19:00 CET</span>
+                  <span><i class="fa-solid fa-map-pin"></i> Berlin Boutique Studio</span>
+                </div>
+                <button onclick="openEventRegisterModal('Berlin Tea Pairing Evening', 'Nov 05 - 19:00 CET', 'Berlin Boutique')" class="btn secondary-dark-btn" data-en="Register Now" data-de="Jetzt Anmelden">Register Now</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-arrow arrow-right" onclick="moveCarousel('events-slider', 1)" aria-label="Next Event">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 🏷️ 4. GET OFFERS SECTION -->
+      <div class="experience-block">
+        <div class="events-header">
+          <h3 data-en="🏷️ Get Offers & Promo Bundles" data-de="🏷️ Exklusive Angebote & Rabatte">🏷️ Get Offers & Promo Bundles</h3>
+          <p data-en="Unlock seasonal coupon discounts and curated tea bundles." data-de="Sichern Sie sich exklusive Rabattcodes und kuratierte Bundle-Angebote.">Unlock seasonal coupon discounts and curated tea bundles.</p>
+        </div>
+
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow arrow-left" onclick="moveCarousel('promo-slider', -1)" aria-label="Previous Offer">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div class="carousel-slider" id="promo-slider">
+            <div class="promo-card">
+              <div class="card-img-holder bg-silver-tips">
+                <span class="promo-badge" data-en="SAVE 20%" data-de="20% SPAREN">SAVE 20%</span>
+              </div>
+              <div class="promo-content">
+                <span class="promo-tag" data-en="LIMITED HARVEST" data-de="LIMITIERTE ERNTE">LIMITED HARVEST</span>
+                <h3 data-en="Highland Silver Tips Sampler" data-de="Highland Silver Tips Probier-Set">Highland Silver Tips Sampler</h3>
+                <p data-en="Rare hand-rolled white tea buds picked at sunrise in Nuwara Eliya." data-de="Seltene, handgerollte weiße Teeknospen, bei Sonnenaufgang in Nuwara Eliya gepflückt.">Rare hand-rolled white tea buds picked at sunrise in Nuwara Eliya.</p>
+                <div class="promo-footer">
+                  <div class="promo-price">
+                    <del>€34.90</del> <strong>€27.90</strong>
+                  </div>
+                  <div class="promo-code"><span data-en="Code:" data-de="Code:">Code:</span> <strong>SILVER20</strong></div>
+                  <button onclick="addToCart('Highland Silver Tips Sampler', 27.90)" class="btn primary-btn" data-en="Get Offer" data-de="Angebot sichern">Get Offer</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="promo-card">
+              <div class="card-img-holder bg-chai">
+                <span class="promo-badge" data-en="SPECIAL BUNDLE" data-de="SONDERSET">SPECIAL BUNDLE</span>
+              </div>
+              <div class="promo-content">
+                <span class="promo-tag" data-en="CURATED SET" data-de="KURATIERTES SET">CURATED SET</span>
+                <h3 data-en="Traditional Ceylon Chai Box" data-de="Traditionelle Ceylon Chai Box">Traditional Ceylon Chai Box</h3>
+                <p data-en="Rich Ceylon BOP tea paired with organic cinnamon, cardamom, and clove." data-de="Kräftiger Ceylon BOP-Tee gepaart mit Bio-Zimt, Kardamom und Nelken.">Rich Ceylon BOP tea paired with organic cinnamon, cardamom, and clove.</p>
+                <div class="promo-footer">
+                  <div class="promo-price">
+                    <del>€28.00</del> <strong>€22.50</strong>
+                  </div>
+                  <div class="promo-code"><span data-en="Code:" data-de="Code:">Code:</span> <strong>SPICEUP</strong></div>
+                  <button onclick="addToCart('Traditional Ceylon Chai Box', 22.50)" class="btn primary-btn" data-en="Get Offer" data-de="Angebot sichern">Get Offer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-arrow arrow-right" onclick="moveCarousel('promo-slider', 1)" aria-label="Next Offer">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Store / Products Section (Arranged according to handwritten design) -->
+  <section class="section" id="store">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title" data-en="Premium Ceylon Teas" data-de="Premium Ceylon Tees">Premium Ceylon Teas</h2>
+        <p class="section-subtitle" data-en="Straight from our tea gardens to your mug." data-de="Direkt aus unseren Teegärten in Ihre Tasse.">Straight from our tea gardens to your mug.</p>
+      </div>
+
+      <div class="store-vertical-layout">
+
+        <!-- 1. Video Section (Full Width Top) -->
+        <div class="store-block store-video-block">
+          <div class="video-container">
+            <span class="badge-tag" data-en="FEATURED VIDEO" data-de="EMPFOHLENES VIDEO">FEATURED VIDEO</span>
+            <video class="ad-video" autoplay loop muted playsinline controls>
+              <source src="video.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <!-- 2. Poster Section (Full Width Middle) -->
+        <div class="store-block store-poster-block">
+          <div class="poster-container">
+            <img src="poster.png" alt="Pure Ceylon Pure Excellence Banner" class="poster-img">
+          </div>
+        </div>
+
+        <!-- 3. Products Section (Bottom 2-Column Grid) -->
+        <div class="store-products-grid">
+          
+          <!-- Product Left: Pyramid Tin -->
+          <div class="product-card">
+            <div class="product-img-holder tea-1">
+              <span class="badge-tag" data-en="BESTSELLER" data-de="BESTSELLER">BESTSELLER</span>
+              <button class="wishlist-toggle" onclick="toggleWishlist(this)" aria-label="Add to Wishlist">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-details">
+              <span class="tea-type" data-en="PYRAMID TIN" data-de="PYRAMIDEN-DOSE">PYRAMID TIN</span>
+              <h3 data-en="Pyramid Tin" data-de="Pyramiden-Dose">Pyramid Tin</h3>
+              <p class="desc" data-en="Handpicked luxury Ceylon tea packed in eco-friendly pyramid bags for optimal infusion." data-de="Handgepflückter Ceylon-Tee in umweltfreundlichen Pyramidenbeuteln für optimale Entfaltung.">Handpicked luxury Ceylon tea packed in eco-friendly pyramid bags for optimal infusion.</p>
+              <div class="price-row">
+                <div class="price-container">
+                  <span class="price">€18.50</span>
+                  <span class="sub-price">~LKR 6,105</span>
+                </div>
+                <button class="btn primary-btn add-btn" onclick="addToCart('Pyramid Tin', 18.50)" data-en="Add" data-de="Hinzufügen">Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Right: Loose Tin -->
+          <div class="product-card">
+            <div class="product-img-holder tea-2">
+              <span class="badge-tag" data-en="ORGANIC" data-de="BIO">ORGANIC</span>
+              <button class="wishlist-toggle" onclick="toggleWishlist(this)" aria-label="Add to Wishlist">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-details">
+              <span class="tea-type" data-en="LOOSE TIN" data-de="DOSE LOSER TEE">LOOSE TIN</span>
+              <h3 data-en="Loose Tin" data-de="Loose Tin">Loose Tin</h3>
+              <p class="desc" data-en="Full-bodied, single-origin whole tea leaves preserved in an airtight luxury tin." data-de="Vollmundiger, sortenreiner loser Tee in einer luftdichten Premium-Dose aufbewahrt.">Full-bodied, single-origin whole tea leaves preserved in an airtight luxury tin.</p>
+              <div class="price-row">
+                <div class="price-container">
+                  <span class="price">€19.90</span>
+                  <span class="sub-price">~LKR 6,567</span>
+                </div>
+                <button class="btn primary-btn add-btn" onclick="addToCart('Loose Tin', 19.90)" data-en="Add" data-de="Hinzufügen">Add</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BREWING GUIDE FLOWCHART SECTION -->
+  <section class="section brewing-section bg-light">
+    <div class="container text-center">
+      <span class="section-badge">SIMPLE STEPS</span>
+      <h2 class="section-title">How to Brew the Perfect Cup</h2>
+      <p class="section-subtitle">Follow this easy flowchart guide for the ultimate tea experience.</p>
+    </div>
+
+    <div class="container">
+      <div class="flowchart-container">
+        
+        <!-- Step 1 -->
+        <div class="flow-step">
+          <div class="step-circle">1</div>
+          <div class="step-card">
+            <div class="step-icon">💧</div>
+            <h3>Water Prep</h3>
+            <p>Boil fresh, filtered water. Heat to ~90°C for black tea or ~80°C for green tea.</p>
+          </div>
+        </div>
+
+        <div class="flow-arrow">➔</div>
+
+        <!-- Step 2 -->
+        <div class="flow-step">
+          <div class="step-circle">2</div>
+          <div class="step-card">
+            <div class="step-icon">🍃</div>
+            <h3>Measure Tea</h3>
+            <p>Add 1 tsp (approximately 3g) of loose leaf tea into your infuser or teapot.</p>
+          </div>
+        </div>
+
+        <div class="flow-arrow">➔</div>
+
+        <!-- Step 3 -->
+        <div class="flow-step">
+          <div class="step-circle">3</div>
+          <div class="step-card">
+            <div class="step-icon">⏱️</div>
+            <h3>Steep Time</h3>
+            <p>Pour water over tea. Steep green tea for 2-3 mins, black tea for 3-5 mins.</p>
+          </div>
+        </div>
+
+        <div class="flow-arrow">➔</div>
+
+        <!-- Step 4 -->
+        <div class="flow-step">
+          <div class="step-circle">4</div>
+          <div class="step-card">
+            <div class="step-icon">☕</div>
+            <h3>Pour & Enjoy</h3>
+            <p>Remove infuser leaf, pour into your favorite mug, and enjoy every sip!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <span class="section-badge" data-en="GET IN TOUCH" data-de="KONTAKT">GET IN TOUCH</span>
+        <h2 class="section-title" data-en="Have Questions?" data-de="Haben Sie Fragen?">Have Questions?</h2>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent!');">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn primary-btn" data-en="Send Message" data-de="Nachricht senden">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-leaf"><i class="fa-solid fa-leaf"></i></span>
+        <span class="logo-text" style="color:#fff;">CEYAURA</span>
+      </div>
+      <p data-en="Bringing authentic Ceylon tea culture directly to Europe." data-de="Bringt authentische Ceylon-Teekultur direkt nach Europa.">Bringing authentic Ceylon tea culture directly to Europe.</p>
+      <div class="payment-icons">
+        <span class="pay-badge"><i class="fa-solid fa-credit-card"></i> Klarna</span>
+        <span class="pay-badge"><i class="fa-brands fa-paypal"></i> PayPal</span>
+        <span class="pay-badge"><i class="fa-solid fa-building-columns"></i> SEPA</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" data-en="Privacy Policy" data-de="Datenschutz">Privacy Policy</a>
+        <a href="#" data-en="Terms of Service" data-de="AGB">Terms of Service</a>
+        <a href="#" data-en="Shipping Info" data-de="Versandinfos">Shipping Info</a>
+      </div>
+      <div class="copyright">
+        &copy; 2026 CeyAura Tea Exporters. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- UP TO TOP BUTTON -->
+  <button id="back-to-top-btn" onclick="scrollToTop()" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- 🎡 SPINNING WHEEL MODAL -->
+  <div class="wheel-modal-overlay" id="wheel-modal-overlay" onclick="closeWheelModal()"></div>
+  <div class="wheel-modal" id="wheel-modal">
+    <button class="close-modal-btn" onclick="closeWheelModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="wheel-modal-header text-center">
+      <span class="modal-badge" data-en="DAILY SPIN" data-de="TÄGLICHES DREHEN">DAILY SPIN</span>
+      <h3 data-en="Spin & Win Ceylon Tea Rewards!" data-de="Drehen & Tee-Gutscheine Gewinnen!">Spin & Win Ceylon Tea Rewards!</h3>
+      <p data-en="Test your luck to win exclusive discounts or free tea samples!" data-de="Versuchen Sie Ihr Glück und gewinnen Sie exklusive Rabatte!">Test your luck to win exclusive discounts or free tea samples!</p>
+    </div>
+    
+    <div class="wheel-display-container">
+      <div class="wheel-pointer"></div>
+      <div class="wheel-ring" id="wheel-ring">
+        <div class="wheel-segment segment-1"><span>10% OFF</span></div>
+        <div class="wheel-segment segment-2"><span>FREE TEA</span></div>
+        <div class="wheel-segment segment-3"><span>15% OFF</span></div>
+        <div class="wheel-segment segment-4"><span>FREE SHIP</span></div>
+        <div class="wheel-segment segment-5"><span>5% OFF</span></div>
+        <div class="wheel-segment segment-6"><span>20% OFF</span></div>
+      </div>
+      <button class="wheel-center-btn" id="start-spin-btn" onclick="executeWheelSpin()">SPIN</button>
+    </div>
+
+    <div class="wheel-result" id="wheel-result"></div>
+  </div>
+
+  <!-- Event Registration Modal -->
+  <div class="event-modal-overlay" id="event-modal-overlay" onclick="closeEventRegisterModal()"></div>
+  <div class="event-modal" id="event-modal">
+    <button class="close-modal-btn" onclick="closeEventRegisterModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-header">
+      <span class="modal-badge" data-en="EVENT REGISTRATION" data-de="EVENT-ANMELDUNG">EVENT REGISTRATION</span>
+      <h3 id="modal-event-title">Event Title</h3>
+      <p class="modal-sub"><i class="fa-regular fa-calendar"></i> <span id="modal-event-date">Date</span> | <i class="fa-solid fa-location-dot"></i> <span id="modal-event-location">Location</span></p>
+    </div>
+    <form id="event-registration-form" onsubmit="handleEventRegistration(event)">
+      <div class="form-group">
+        <label data-en="Full Name" data-de="Vollständiger Name">Full Name</label>
+        <input type="text" id="reg-name" required placeholder="e.g. Anna Müller">
+      </div>
+      <div class="form-group">
+        <label data-en="Email Address" data-de="E-Mail-Adresse">Email Address</label>
+        <input type="email" id="reg-email" required placeholder="anna@example.de">
+      </div>
+      <div class="form-group">
+        <label data-en="Tickets" data-de="Anzahl Tickets">Tickets</label>
+        <select id="reg-tickets">
+          <option value="1">1 Person</option>
+          <option value="2">2 Persons</option>
+          <option value="3">3 Persons</option>
+        </select>
+      </div>
+      <button type="submit" class="btn primary-btn submit-reg-btn" data-en="Confirm Registration" data-de="Anmeldung bestätigen">Confirm Registration</button>
+    </form>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay" onclick="toggleCartDrawer()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <!-- View 1: Cart View -->
+    <div id="cart-view">
+      <div class="cart-header">
+        <h3 data-en="Your Cart" data-de="Ihr Warenkorb">Your Cart</h3>
+        <button class="close-cart-btn" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items" id="cart-items-container"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span data-en="Total:" data-de="Gesamtsumme:">Total:</span>
+          <span id="cart-total-price">€0.00</span>
+        </div>
+        <button class="btn primary-btn checkout-btn" onclick="showCheckoutView()" data-en="Proceed to Checkout" data-de="Zur Kasse">Proceed to Checkout</button>
+      </div>
+    </div>
+
+    <!-- View 2: Checkout View -->
+    <div id="checkout-view" style="display: none; height: 100%; flex-direction: column;">
+      <div class="cart-header">
+        <button class="back-cart-btn" onclick="showCartView()"><i class="fa-solid fa-arrow-left"></i></button>
+        <h3 data-en="Checkout" data-de="Kasse">Checkout</h3>
+        <button class="close-cart-btn" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="checkout-body">
+        <form onsubmit="handlePayment(event)">
+          <div class="form-group">
+            <label data-en="Full Name" data-de="Vollständiger Name">Full Name</label>
+            <input type="text" id="checkout-name" required placeholder="Max Mustermann">
+          </div>
+          <div class="form-group">
+            <label data-en="Email Address" data-de="E-Mail-Adresse">Email Address</label>
+            <input type="email" id="checkout-email" required placeholder="max@mustermann.de">
+          </div>
+          <div class="form-group">
+            <label data-en="Phone Number" data-de="Telefonnummer">Phone Number</label>
+            <input type="tel" id="checkout-phone" required placeholder="+49 151 12345678">
+          </div>
+          <div class="form-group">
+            <label data-en="Shipping Address" data-de="Lieferadresse">Shipping Address</label>
+            <input type="text" required placeholder="Musterstraße 12" style="margin-bottom: 8px;">
+            <div class="form-row">
+              <input type="text" required placeholder="City / Stadt">
+              <input type="text" required placeholder="Postal Code / PLZ">
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Payment Method" data-de="Zahlungsart">Payment Method</label>
+            <div class="payment-options">
+              <label class="payment-card">
+                <input type="radio" name="payment" value="klarna" checked onclick="switchPaymentDetails('klarna')">
+                <span><i class="fa-solid fa-credit-card"></i> Klarna Pay Later</span>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="payment" value="paypal" onclick="switchPaymentDetails('paypal')">
+                <span><i class="fa-brands fa-paypal"></i> PayPal</span>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="payment" value="sepa" onclick="switchPaymentDetails('sepa')">
+                <span><i class="fa-solid fa-building-columns"></i> SEPA Direct Debit</span>
+              </label>
+            </div>
+          </div>
+          <div id="payment-note" class="payment-details-box">
+            Invoice sent via Klarna. Pay within 30 days of tea delivery.
+          </div>
+          <div id="sepa-inputs" style="display: none;" class="form-group">
+            <input type="text" id="iban-input" placeholder="IBAN (DE..)">
+          </div>
+          <button type="submit" class="btn primary-btn submit-order-btn" data-en="Place Order" data-de="Kostenpflichtig bestellen">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Live Chat Widget -->
+  <button class="chat-widget-btn" onclick="toggleChat()">
+    <i class="fa-solid fa-comments"></i> <span data-en="Chat with Tea Expert" data-de="Tee-Experte fragen">Chat with Tea Expert</span>
+  </button>
+  <div class="chat-drawer" id="chat-drawer">
+    <div class="chat-header">
+      <span data-en="Ceylon Tea Assistant" data-de="Ceylon Tee Assistent">Ceylon Tea Assistant</span>
+      <button onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-body">
+      <div class="msg bot" data-en="Hello! Looking for tea recommendations, workshops, or events? Ask away!" data-de="Hallo! Suchen Sie nach Tee-Empfehlungen, Workshops oder Events? Fragen Sie gerne!">Hello! Looking for tea recommendations, workshops, or events? Ask away!</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" placeholder="Type a message...">
+      <button><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
